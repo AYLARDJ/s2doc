@@ -99,7 +99,7 @@
                 </div>
                 <div class="step-content">
                     <div class="lang-en">
-                        <p class="lead">Sports2D automatically computes 2D joint positions and angles from video or webcam - perfect for sports analysis, rehabilitation, and biomechanics research.</p>
+                        <p class="lead">Sports2D automatically computes 2D joint positions, as well as joint and segment angles from a video or a webcam.</p>
                         
                         <!-- Demo Video -->
                         <div class="video-container">
@@ -135,25 +135,27 @@
                         <div class="warning-box">
                             <h4>⚠️ Important Notes</h4>
                             <ul>
-                                <li>Best results when persons move in 2D plane (sagittal or frontal view)</li>
-                                <li>Film as parallel as possible to the motion plane</li>
-                                <li>For 3D analysis, use <a href="https://github.com/perfanalytics/pose2sim" target="_blank">Pose2Sim</a> with multiple cameras</li>
+                                <li>Angle estimation is only as good as the pose estimation algorithm - it is not perfect</li>
+                                <li>Results are acceptable only if persons move in the 2D plane (sagittal or frontal plane)</li>
+                                <li>Persons need to be filmed as parallel as possible to the motion plane</li>
+                                <li>For 3D research-grade markerless joint kinematics, use <a href="https://github.com/perfanalytics/pose2sim" target="_blank">Pose2Sim</a> with multiple cameras</li>
                             </ul>
                         </div>
 
                         <div class="info-box">
                             <h4>📦 Recent Updates</h4>
                             <ul>
-                                <li><strong>v0.9:</strong> Calibration import/export, skeleton overlay</li>
-                                <li><strong>v0.8:</strong> Select specific persons to analyze</li>
-                                <li><strong>v0.7:</strong> LSTM marker augmentation + OpenSim IK</li>
-                                <li><strong>v0.6:</strong> Custom pose estimation models</li>
+                                <li><strong>v0.9:</strong> Generate or import calibration file, OpenSim skeleton overlay</li>
+                                <li><strong>v0.8:</strong> Select only the persons you want to analyze</li>
+                                <li><strong>v0.7:</strong> MarkerAugmentation and Inverse Kinematics with OpenSim</li>
+                                <li><strong>v0.6:</strong> Any detector and pose estimation model can be used</li>
+                                <li><strong>v0.5:</strong> Results in meters rather than pixels</li>
                             </ul>
                         </div>
                     </div>
 
                     <div class="lang-fr" style="display:none;">
-                        <p class="lead">Sports2D calcule automatiquement les positions articulaires 2D et les angles à partir de vidéo ou webcam - parfait pour l'analyse sportive, la rééducation et la recherche biomécanique.</p>
+                        <p class="lead">Sports2D calcule automatiquement les positions articulaires 2D ainsi que les angles articulaires et segmentaires à partir d'une vidéo ou d'une webcam.</p>
                         
                         <!-- Demo Video -->
                         <div class="video-container">
@@ -189,19 +191,21 @@
                         <div class="warning-box">
                             <h4>⚠️ Notes Importantes</h4>
                             <ul>
-                                <li>Meilleurs résultats quand les personnes bougent dans un plan 2D</li>
-                                <li>Filmer aussi parallèlement que possible au plan de mouvement</li>
-                                <li>Pour l'analyse 3D, utilisez <a href="https://github.com/perfanalytics/pose2sim" target="_blank">Pose2Sim</a> avec plusieurs caméras</li>
+                                <li>L'estimation des angles n'est aussi bonne que l'algorithme d'estimation de pose - elle n'est pas parfaite</li>
+                                <li>Les résultats ne sont acceptables que si les personnes se déplacent dans le plan 2D (plan sagittal ou frontal)</li>
+                                <li>Les personnes doivent être filmées aussi parallèlement que possible au plan de mouvement</li>
+                                <li>Pour la cinématique articulaire sans marqueur de qualité recherche en 3D, utilisez <a href="https://github.com/perfanalytics/pose2sim" target="_blank">Pose2Sim</a> avec plusieurs caméras</li>
                             </ul>
                         </div>
 
                         <div class="info-box">
                             <h4>📦 Mises à Jour Récentes</h4>
                             <ul>
-                                <li><strong>v0.9:</strong> Import/export calibration, superposition squelette</li>
-                                <li><strong>v0.8:</strong> Sélectionner des personnes spécifiques</li>
-                                <li><strong>v0.7:</strong> Augmentation marqueurs LSTM + IK OpenSim</li>
-                                <li><strong>v0.6:</strong> Modèles d'estimation de pose personnalisés</li>
+                                <li><strong>v0.9:</strong> Générer ou importer un fichier de calibration, superposition squelette OpenSim</li>
+                                <li><strong>v0.8:</strong> Sélectionner uniquement les personnes à analyser</li>
+                                <li><strong>v0.7:</strong> Augmentation de marqueurs et cinématique inverse avec OpenSim</li>
+                                <li><strong>v0.6:</strong> N'importe quel détecteur et modèle d'estimation de pose peut être utilisé</li>
+                                <li><strong>v0.5:</strong> Résultats en mètres plutôt qu'en pixels</li>
                             </ul>
                         </div>
                     </div>
@@ -212,56 +216,30 @@
             <section class="step" id="step-1" data-step="1">
                 <div class="step-header">
                     <span class="step-badge">Step 1</span>
-                    <h1 class="lang-en">Complete Installation</h1>
-                    <h1 class="lang-fr" style="display:none;">Installation Complète</h1>
+                    <h1 class="lang-en">Installation</h1>
+                    <h1 class="lang-fr" style="display:none;">Installation</h1>
                 </div>
                 <div class="step-content">
                     <div class="lang-en">
-                        <p class="lead">Full installation guide with OpenSim support for advanced biomechanical analysis.</p>
+                        <p class="lead">Two installation options: Quick install for basic use, or Full install for OpenSim inverse kinematics.</p>
                         
                         <div class="instruction-step">
-                            <h3>1. Install Anaconda or Miniconda</h3>
-                            <p>Anaconda is a package manager that creates isolated environments for different projects, preventing conflicts between package versions.</p>
-                            <p>Download <a href="https://docs.conda.io/en/latest/miniconda.html" target="_blank">Miniconda</a> (recommended - lighter version)</p>
-                        </div>
-
-                        <div class="instruction-step">
-                            <h3>2. Check Python Version</h3>
-                            <p>Verify Python 3.10 to 3.12 is available (required for Sports2D compatibility):</p>
+                            <h3>Quick Install</h3>
+                            <p>For basic pose estimation and angle calculation (no inverse kinematics):</p>
+                            
+                            <h4>1. Check Python Version</h4>
+                            <p>Make sure Python 3.10-3.12 is installed:</p>
                             <div class="code-block">
                                 <code>python -V</code>
                             </div>
-                            <p class="small-note">If not available, don't worry - conda will install the correct version in the next step.</p>
-                        </div>
-
-                        <div class="instruction-step">
-                            <h3>3. Create Virtual Environment</h3>
-                            <p>Virtual environments keep your Sports2D installation separate from other Python projects, avoiding dependency conflicts:</p>
-                            <div class="code-block">
-                                <code>conda create -n Sports2D python=3.12 -y
-conda activate Sports2D</code>
-                            </div>
-                        </div>
-
-                        <div class="instruction-step">
-                            <h3>4. Install OpenSim (For Inverse Kinematics)</h3>
-                            <p>OpenSim is a biomechanical modeling toolkit that enables accurate skeletal analysis with joint constraints. Skip this if you only need basic pose detection:</p>
-                            <div class="code-block">
-                                <code>conda install -c opensim-org opensim -y</code>
-                            </div>
-                            <p class="small-note">For other installation methods, see <a href="https://opensimconfluence.atlassian.net/wiki/spaces/OpenSim/pages/53085346/Scripting+in+Python" target="_blank">OpenSim documentation</a>.</p>
-                        </div>
-
-                        <div class="instruction-step">
-                            <h3>5. Install Sports2D</h3>
+                            <p class="small-note">If not installed, check the next section</p>
+                            
+                            <h4>2. Install Sports2D</h4>
                             <div class="code-block">
                                 <code>pip install sports2d</code>
                             </div>
-                        </div>
-
-                        <div class="instruction-step">
-                            <h3>Alternative: Install from Source</h3>
-                            <p>For developers who want the latest unreleased features:</p>
+                            
+                            <p><strong>Alternative - Build from source (for latest changes):</strong></p>
                             <div class="code-block">
                                 <code>git clone https://github.com/davidpagnon/sports2d.git
 cd sports2d
@@ -269,9 +247,35 @@ pip install .</code>
                             </div>
                         </div>
 
+                        <div class="instruction-step">
+                            <h3>Full Install (with OpenSim)</h3>
+                            <p>Required for inverse kinematics. Skip if you already have a Pose2Sim environment.</p>
+                            
+                            <h4>1. Install Anaconda or Miniconda</h4>
+                            <p>Download <a href="https://docs.conda.io/en/latest/miniconda.html" target="_blank">Miniconda</a> (recommended - lighter version)</p>
+                            
+                            <h4>2. Create Virtual Environment</h4>
+                            <p>Open an Anaconda prompt:</p>
+                            <div class="code-block">
+                                <code>conda create -n Sports2D python=3.12 -y
+conda activate Sports2D</code>
+                            </div>
+                            
+                            <h4>3. Install OpenSim</h4>
+                            <div class="code-block">
+                                <code>conda install -c opensim-org opensim -y</code>
+                            </div>
+                            <p class="small-note">For other installation methods, see <a href="https://opensimconfluence.atlassian.net/wiki/spaces/OpenSim/pages/53085346/Scripting+in+Python" target="_blank">OpenSim documentation</a></p>
+                            
+                            <h4>4. Install Sports2D</h4>
+                            <div class="code-block">
+                                <code>pip install sports2d</code>
+                            </div>
+                        </div>
+
                         <div class="success-box">
                             <h4>✅ Installation Complete!</h4>
-                            <p>Sports2D is now ready. Remember to always activate your environment before use:</p>
+                            <p>If you used conda, remember to activate your environment before use:</p>
                             <div class="code-block">
                                 <code>conda activate Sports2D</code>
                             </div>
@@ -279,7 +283,7 @@ pip install .</code>
 
                         <div class="info-box">
                             <h4>💡 For Existing Pose2Sim Users</h4>
-                            <p>If you already have a Pose2Sim environment, simply activate it and install Sports2D:</p>
+                            <p>If you already have a Pose2Sim environment:</p>
                             <div class="code-block">
                                 <code>conda activate Pose2Sim
 pip install sports2d</code>
@@ -288,51 +292,25 @@ pip install sports2d</code>
                     </div>
 
                     <div class="lang-fr" style="display:none;">
-                        <p class="lead">Guide d'installation complet avec support OpenSim pour l'analyse biomécanique avancée.</p>
+                        <p class="lead">Deux options d'installation : Installation rapide pour usage de base, ou Installation complète pour la cinématique inverse OpenSim.</p>
                         
                         <div class="instruction-step">
-                            <h3>1. Installer Anaconda ou Miniconda</h3>
-                            <p>Anaconda est un gestionnaire de packages qui crée des environnements isolés pour différents projets, évitant les conflits entre les versions de packages.</p>
-                            <p>Téléchargez <a href="https://docs.conda.io/en/latest/miniconda.html" target="_blank">Miniconda</a> (recommandé - version plus légère)</p>
-                        </div>
-
-                        <div class="instruction-step">
-                            <h3>2. Vérifier la Version Python</h3>
-                            <p>Vérifiez que Python 3.10 à 3.12 est disponible (requis pour la compatibilité Sports2D) :</p>
+                            <h3>Installation Rapide</h3>
+                            <p>Pour l'estimation de pose de base et le calcul d'angles (pas de cinématique inverse) :</p>
+                            
+                            <h4>1. Vérifier la Version Python</h4>
+                            <p>Assurez-vous que Python 3.10-3.12 est installé :</p>
                             <div class="code-block">
                                 <code>python -V</code>
                             </div>
-                            <p class="small-note">Si non disponible, ne vous inquiétez pas - conda installera la version correcte à l'étape suivante.</p>
-                        </div>
-
-                        <div class="instruction-step">
-                            <h3>3. Créer un Environnement Virtuel</h3>
-                            <p>Les environnements virtuels gardent votre installation Sports2D séparée des autres projets Python, évitant les conflits de dépendances :</p>
-                            <div class="code-block">
-                                <code>conda create -n Sports2D python=3.12 -y
-conda activate Sports2D</code>
-                            </div>
-                        </div>
-
-                        <div class="instruction-step">
-                            <h3>4. Installer OpenSim (Pour la Cinématique Inverse)</h3>
-                            <p>OpenSim est une boîte à outils de modélisation biomécanique qui permet une analyse squelettique précise avec des contraintes articulaires. Ignorez ceci si vous n'avez besoin que de la détection de pose de base :</p>
-                            <div class="code-block">
-                                <code>conda install -c opensim-org opensim -y</code>
-                            </div>
-                            <p class="small-note">Pour d'autres méthodes d'installation, voir <a href="https://opensimconfluence.atlassian.net/wiki/spaces/OpenSim/pages/53085346/Scripting+in+Python" target="_blank">documentation OpenSim</a>.</p>
-                        </div>
-
-                        <div class="instruction-step">
-                            <h3>5. Installer Sports2D</h3>
+                            <p class="small-note">Si non installé, téléchargez depuis <a href="https://www.python.org/downloads/" target="_blank">python.org</a></p>
+                            
+                            <h4>2. Installer Sports2D</h4>
                             <div class="code-block">
                                 <code>pip install sports2d</code>
                             </div>
-                        </div>
-
-                        <div class="instruction-step">
-                            <h3>Alternative : Installer depuis la Source</h3>
-                            <p>Pour les développeurs qui veulent les dernières fonctionnalités non publiées :</p>
+                            
+                            <p><strong>Alternative - Compiler depuis la source (pour les derniers changements) :</strong></p>
                             <div class="code-block">
                                 <code>git clone https://github.com/davidpagnon/sports2d.git
 cd sports2d
@@ -340,9 +318,35 @@ pip install .</code>
                             </div>
                         </div>
 
+                        <div class="instruction-step">
+                            <h3>Installation Complète (avec OpenSim)</h3>
+                            <p>Requis pour la cinématique inverse. Ignorez si vous avez déjà un environnement Pose2Sim.</p>
+                            
+                            <h4>1. Installer Anaconda ou Miniconda</h4>
+                            <p>Téléchargez <a href="https://docs.conda.io/en/latest/miniconda.html" target="_blank">Miniconda</a> (recommandé - version plus légère)</p>
+                            
+                            <h4>2. Créer un Environnement Virtuel</h4>
+                            <p>Ouvrez une invite Anaconda :</p>
+                            <div class="code-block">
+                                <code>conda create -n Sports2D python=3.12 -y
+conda activate Sports2D</code>
+                            </div>
+                            
+                            <h4>3. Installer OpenSim</h4>
+                            <div class="code-block">
+                                <code>conda install -c opensim-org opensim -y</code>
+                            </div>
+                            <p class="small-note">Pour d'autres méthodes d'installation, voir <a href="https://opensimconfluence.atlassian.net/wiki/spaces/OpenSim/pages/53085346/Scripting+in+Python" target="_blank">documentation OpenSim</a></p>
+                            
+                            <h4>4. Installer Sports2D</h4>
+                            <div class="code-block">
+                                <code>pip install sports2d</code>
+                            </div>
+                        </div>
+
                         <div class="success-box">
                             <h4>✅ Installation Terminée !</h4>
-                            <p>Sports2D est maintenant prêt. N'oubliez pas d'activer toujours votre environnement avant utilisation :</p>
+                            <p>Si vous avez utilisé conda, n'oubliez pas d'activer votre environnement avant utilisation :</p>
                             <div class="code-block">
                                 <code>conda activate Sports2D</code>
                             </div>
@@ -350,7 +354,7 @@ pip install .</code>
 
                         <div class="info-box">
                             <h4>💡 Pour les Utilisateurs Pose2Sim Existants</h4>
-                            <p>Si vous avez déjà un environnement Pose2Sim, activez-le simplement et installez Sports2D :</p>
+                            <p>Si vous avez déjà un environnement Pose2Sim :</p>
                             <div class="code-block">
                                 <code>conda activate Pose2Sim
 pip install sports2d</code>
@@ -369,42 +373,42 @@ pip install sports2d</code>
                 </div>
                 <div class="step-content">
                     <div class="lang-en">
-                        <p class="lead">Test your installation with an included demo video showing challenging scenarios.</p>
+                        <p class="lead">Test your installation with the included demo video.</p>
                         
                         <div class="instruction-step">
                             <h3>Run Demo Command</h3>
-                            <p>Simply type this command in your terminal:</p>
+                            <p>Simply type this command:</p>
                             <div class="code-block">
                                 <code>sports2d</code>
                             </div>
-                            <p>The demo will automatically process a sample video and display results in real-time.</p>
+                            <p>You should see joint positions and angles displayed in real-time.</p>
                         </div>
 
                         <div class="info-box">
                             <h4>📁 Output Files Created</h4>
-                            <p>Sports2D generates these files in your current directory:</p>
+                            <p>Check the folder where you ran the command to find:</p>
                             <ul>
-                                <li><strong>Video:</strong> Annotated with skeleton overlay and angle values</li>
-                                <li><strong>Images:</strong> Individual processed frames (optional)</li>
-                                <li><strong>.trc files:</strong> 3D pose coordinates - open with Excel or any spreadsheet software</li>
-                                <li><strong>.mot files:</strong> Joint angles over time - open with Excel or any spreadsheet software</li>
+                                <li><strong>Video:</strong> Processed with skeleton overlay and angle values</li>
+                                <li><strong>Images:</strong> Individual processed frames</li>
+                                <li><strong>.trc files:</strong> Pose coordinates (open with Excel or any spreadsheet software)</li>
+                                <li><strong>.mot files:</strong> Angle files (open with Excel or any spreadsheet software)</li>
                                 <li><strong>Logs:</strong> Processing details and statistics</li>
                             </ul>
                         </div>
 
                         <div class="info-box">
-                            <h4>📹 About the Demo Video</h4>
-                            <p>The demo video deliberately includes challenges to showcase robustness:</p>
+                            <h4>🎬 About the Demo Video</h4>
+                            <p>The demo is deliberately challenging to demonstrate robustness:</p>
                             <ul>
-                                <li>Person walking in sagittal plane</li>
-                                <li>Person doing jumping jacks + flip while backlit (frontal plane)</li>
-                                <li>Background person to ignore (tests person selection)</li>
+                                <li>One person walking in the sagittal plane</li>
+                                <li>One person doing jumping jacks in the frontal plane, then performing a flip while backlit</li>
+                                <li>One tiny person flickering in the background who needs to be ignored</li>
                             </ul>
                         </div>
 
                         <div class="instruction-step">
-                            <h3>View Results in OpenSim (Optional)</h3>
-                            <p>If you installed OpenSim:</p>
+                            <h3>Visualize in OpenSim (Optional)</h3>
+                            <p>If you installed OpenSim and ran with <code>--do_ik True</code>:</p>
                             <ol>
                                 <li>Open OpenSim GUI</li>
                                 <li>File → Preview experimental data → Open your .trc file</li>
@@ -414,13 +418,13 @@ pip install sports2d</code>
                         </div>
 
                         <div class="instruction-step">
-                            <h3>View Results in Blender (Optional)</h3>
-                            <p>Install the <a href="https://github.com/davidpagnon/Pose2Sim_Blender" target="_blank">Pose2Sim_Blender add-on</a> for beautiful 3D visualization with camera overlay.</p>
+                            <h3>Visualize in Blender (Optional)</h3>
+                            <p>Install the <a href="https://github.com/davidpagnon/Pose2Sim_Blender" target="_blank">Pose2Sim_Blender add-on</a> for 3D visualization with camera overlay.</p>
                         </div>
 
                         <div class="warning-box">
-                            <h4>⚠️ Remember</h4>
-                            <p>If using conda, activate your environment first:</p>
+                            <h4>⚠️ Important</h4>
+                            <p>If you used conda, activate your environment first:</p>
                             <div class="code-block">
                                 <code>conda activate Sports2D
 sports2d</code>
@@ -429,42 +433,42 @@ sports2d</code>
                     </div>
 
                     <div class="lang-fr" style="display:none;">
-                        <p class="lead">Testez votre installation avec une vidéo de démonstration incluant des scénarios difficiles.</p>
+                        <p class="lead">Testez votre installation avec la vidéo de démonstration incluse.</p>
                         
                         <div class="instruction-step">
                             <h3>Commande de Démo</h3>
-                            <p>Tapez simplement cette commande dans votre terminal :</p>
+                            <p>Tapez simplement cette commande :</p>
                             <div class="code-block">
                                 <code>sports2d</code>
                             </div>
-                            <p>La démo traitera automatiquement une vidéo d'exemple et affichera les résultats en temps réel.</p>
+                            <p>Vous devriez voir les positions articulaires et les angles affichés en temps réel.</p>
                         </div>
 
                         <div class="info-box">
                             <h4>📁 Fichiers de Sortie Créés</h4>
-                            <p>Sports2D génère ces fichiers dans votre répertoire actuel :</p>
+                            <p>Vérifiez le dossier où vous avez exécuté la commande pour trouver :</p>
                             <ul>
-                                <li><strong>Vidéo :</strong> Annotée avec superposition de squelette et valeurs d'angles</li>
-                                <li><strong>Images :</strong> Images traitées individuelles (optionnel)</li>
-                                <li><strong>Fichiers .trc :</strong> Coordonnées de pose 3D - ouvrir avec Excel ou tout tableur</li>
-                                <li><strong>Fichiers .mot :</strong> Angles articulaires dans le temps - ouvrir avec Excel ou tout tableur</li>
+                                <li><strong>Vidéo :</strong> Traitée avec superposition de squelette et valeurs d'angles</li>
+                                <li><strong>Images :</strong> Images traitées individuelles</li>
+                                <li><strong>Fichiers .trc :</strong> Coordonnées de pose (ouvrir avec Excel ou tout tableur)</li>
+                                <li><strong>Fichiers .mot :</strong> Fichiers d'angles (ouvrir avec Excel ou tout tableur)</li>
                                 <li><strong>Journaux :</strong> Détails et statistiques de traitement</li>
                             </ul>
                         </div>
 
                         <div class="info-box">
-                            <h4>📹 À Propos de la Vidéo de Démo</h4>
-                            <p>La vidéo de démonstration inclut délibérément des défis pour montrer la robustesse :</p>
+                            <h4>🎬 À Propos de la Vidéo de Démo</h4>
+                            <p>La démo est délibérément difficile pour démontrer la robustesse :</p>
                             <ul>
-                                <li>Personne marchant dans le plan sagittal</li>
-                                <li>Personne faisant des jumping jacks + flip à contre-jour (plan frontal)</li>
-                                <li>Personne en arrière-plan à ignorer (teste la sélection de personnes)</li>
+                                <li>Une personne marchant dans le plan sagittal</li>
+                                <li>Une personne faisant des jumping jacks dans le plan frontal, puis effectuant un flip à contre-jour</li>
+                                <li>Une petite personne clignotant en arrière-plan qui doit être ignorée</li>
                             </ul>
                         </div>
 
                         <div class="instruction-step">
-                            <h3>Voir les Résultats dans OpenSim (Optionnel)</h3>
-                            <p>Si vous avez installé OpenSim :</p>
+                            <h3>Visualiser dans OpenSim (Optionnel)</h3>
+                            <p>Si vous avez installé OpenSim et exécuté avec <code>--do_ik True</code> :</p>
                             <ol>
                                 <li>Ouvrez l'interface OpenSim</li>
                                 <li>Fichier → Aperçu données expérimentales → Ouvrez votre fichier .trc</li>
@@ -474,13 +478,13 @@ sports2d</code>
                         </div>
 
                         <div class="instruction-step">
-                            <h3>Voir les Résultats dans Blender (Optionnel)</h3>
-                            <p>Installez l'<a href="https://github.com/davidpagnon/Pose2Sim_Blender" target="_blank">add-on Pose2Sim_Blender</a> pour une belle visualisation 3D avec superposition de caméra.</p>
+                            <h3>Visualiser dans Blender (Optionnel)</h3>
+                            <p>Installez l'<a href="https://github.com/davidpagnon/Pose2Sim_Blender" target="_blank">add-on Pose2Sim_Blender</a> pour une visualisation 3D avec superposition de caméra.</p>
                         </div>
 
                         <div class="warning-box">
-                            <h4>⚠️ N'oubliez Pas</h4>
-                            <p>Si vous utilisez conda, activez d'abord votre environnement :</p>
+                            <h4>⚠️ Important</h4>
+                            <p>Si vous avez utilisé conda, activez d'abord votre environnement :</p>
                             <div class="code-block">
                                 <code>conda activate Sports2D
 sports2d</code>
@@ -501,15 +505,15 @@ sports2d</code>
                     <div class="lang-en">
                         <div class="instruction-step">
                             <h3>Process a Video File</h3>
-                            <p>Analyze any video file (mp4, avi, mov, etc.):</p>
+                            <p>Analyze any video file:</p>
                             <div class="code-block">
                                 <code>sports2d --video_input path/to/video.mp4</code>
                             </div>
+                            <p class="small-note">Beware that images won't be saved if paths contain non-ASCII characters</p>
                         </div>
 
                         <div class="instruction-step">
                             <h3>Use Webcam for Real-Time Analysis</h3>
-                            <p>Perfect for live coaching feedback:</p>
                             <div class="code-block">
                                 <code>sports2d --video_input webcam</code>
                             </div>
@@ -521,7 +525,7 @@ sports2d</code>
 
                         <div class="instruction-step">
                             <h3>Analyze Specific Time Range</h3>
-                            <p>Focus on a particular segment to save processing time (times in seconds):</p>
+                            <p>Focus on a particular segment (times in seconds):</p>
                             <div class="code-block">
                                 <code>sports2d --video_input video.mp4 --time_range 1.2 2.7</code>
                             </div>
@@ -531,7 +535,7 @@ sports2d</code>
                             <h3>Batch Processing</h3>
                             <p>Analyze multiple videos with same settings:</p>
                             <div class="code-block">
-                                <code>sports2d --video_input video1.mp4 video2.mp4 video3.mp4</code>
+                                <code>sports2d --video_input video1.mp4 video2.mp4</code>
                             </div>
                             <p>With different time ranges per video:</p>
                             <div class="code-block">
@@ -541,35 +545,26 @@ sports2d</code>
 
                         <div class="instruction-step">
                             <h3>Slow-Motion Videos</h3>
-                            <p>If your video was recorded at high fps (e.g., 240fps) but exported at normal speed (e.g., 30fps), specify the slowmo factor so Sports2D interprets timing correctly:</p>
+                            <p>For videos recorded at high fps but exported at normal speed, specify the slowmo factor:</p>
                             <div class="code-block">
                                 <code>sports2d --video_input video.mp4 --slowmo_factor 8</code>
                             </div>
-                            <p class="small-note">Factor = recording fps / export fps (example: 240/30 = 8)</p>
-                        </div>
-
-                        <div class="info-box">
-                            <h4>💡 Tips</h4>
-                            <ul>
-                                <li>Avoid non-ASCII characters in file paths for best compatibility</li>
-                                <li>Use time ranges to focus on relevant motion segments</li>
-                                <li>Webcam mode provides instant feedback for coaching</li>
-                            </ul>
+                            <p class="small-note">For a video recorded at 240 fps and exported to 30 fps, factor = 240/30 = 8</p>
                         </div>
                     </div>
 
                     <div class="lang-fr" style="display:none;">
                         <div class="instruction-step">
                             <h3>Traiter un Fichier Vidéo</h3>
-                            <p>Analysez n'importe quel fichier vidéo (mp4, avi, mov, etc.) :</p>
+                            <p>Analysez n'importe quel fichier vidéo :</p>
                             <div class="code-block">
                                 <code>sports2d --video_input chemin/vers/video.mp4</code>
                             </div>
+                            <p class="small-note">Attention, les images ne seront pas sauvegardées si les chemins contiennent des caractères non-ASCII</p>
                         </div>
 
                         <div class="instruction-step">
                             <h3>Utiliser la Webcam pour Analyse en Temps Réel</h3>
-                            <p>Parfait pour le retour de coaching en direct :</p>
                             <div class="code-block">
                                 <code>sports2d --video_input webcam</code>
                             </div>
@@ -581,7 +576,7 @@ sports2d</code>
 
                         <div class="instruction-step">
                             <h3>Analyser une Plage de Temps Spécifique</h3>
-                            <p>Concentrez-vous sur un segment particulier pour économiser du temps de traitement (temps en secondes) :</p>
+                            <p>Concentrez-vous sur un segment particulier (temps en secondes) :</p>
                             <div class="code-block">
                                 <code>sports2d --video_input video.mp4 --time_range 1.2 2.7</code>
                             </div>
@@ -591,7 +586,7 @@ sports2d</code>
                             <h3>Traitement par Lot</h3>
                             <p>Analysez plusieurs vidéos avec les mêmes paramètres :</p>
                             <div class="code-block">
-                                <code>sports2d --video_input video1.mp4 video2.mp4 video3.mp4</code>
+                                <code>sports2d --video_input video1.mp4 video2.mp4</code>
                             </div>
                             <p>Avec différentes plages de temps par vidéo :</p>
                             <div class="code-block">
@@ -601,20 +596,11 @@ sports2d</code>
 
                         <div class="instruction-step">
                             <h3>Vidéos au Ralenti</h3>
-                            <p>Si votre vidéo a été enregistrée à haute fréquence (ex : 240fps) mais exportée à vitesse normale (ex : 30fps), spécifiez le facteur de ralenti pour que Sports2D interprète correctement le timing :</p>
+                            <p>Pour les vidéos enregistrées à haute fréquence mais exportées à vitesse normale, spécifiez le facteur de ralenti :</p>
                             <div class="code-block">
                                 <code>sports2d --video_input video.mp4 --slowmo_factor 8</code>
                             </div>
-                            <p class="small-note">Facteur = fps enregistrement / fps export (exemple : 240/30 = 8)</p>
-                        </div>
-
-                        <div class="info-box">
-                            <h4>💡 Conseils</h4>
-                            <ul>
-                                <li>Évitez les caractères non-ASCII dans les chemins pour une meilleure compatibilité</li>
-                                <li>Utilisez les plages de temps pour vous concentrer sur les segments pertinents</li>
-                                <li>Le mode webcam fournit un retour instantané pour le coaching</li>
-                            </ul>
+                            <p class="small-note">Pour une vidéo enregistrée à 240 fps et exportée à 30 fps, facteur = 240/30 = 8</p>
                         </div>
                     </div>
                 </div>
@@ -633,16 +619,16 @@ sports2d</code>
                         
                         <div class="instruction-step">
                             <h3>Interactive Selection (Recommended)</h3>
-                            <p>Click to manually select who to analyze - gives you full control:</p>
+                            <p>Click to manually select persons to analyze:</p>
                             <div class="code-block">
                                 <code>sports2d --person_ordering_method on_click</code>
                             </div>
-                            <p class="small-note">A window opens → Slide to a frame where everyone is visible → Click persons in priority order</p>
+                            <p class="small-note">When prompted: slide to a frame and select the desired person</p>
                         </div>
 
                         <div class="instruction-step">
                             <h3>Automatic Selection</h3>
-                            <p>For unattended processing, Sports2D can automatically select persons based on criteria:</p>
+                            <p>For unattended processing, Sports2D can automatically select persons:</p>
                             <div class="params-table">
                                 <table>
                                     <tr>
@@ -699,16 +685,16 @@ sports2d</code>
                         
                         <div class="instruction-step">
                             <h3>Sélection Interactive (Recommandé)</h3>
-                            <p>Cliquez pour sélectionner manuellement qui analyser - vous donne un contrôle total :</p>
+                            <p>Cliquez pour sélectionner manuellement les personnes à analyser :</p>
                             <div class="code-block">
                                 <code>sports2d --person_ordering_method on_click</code>
                             </div>
-                            <p class="small-note">Une fenêtre s'ouvre → Faites glisser jusqu'à une image où tout le monde est visible → Cliquez sur les personnes par ordre de priorité</p>
+                            <p class="small-note">Lorsque demandé : faites glisser jusqu'à une image où tout le monde est visible → cliquez sur les personnes dans l'ordre souhaité</p>
                         </div>
 
                         <div class="instruction-step">
                             <h3>Sélection Automatique</h3>
-                            <p>Pour le traitement automatique, Sports2D peut sélectionner automatiquement les personnes selon des critères :</p>
+                            <p>Pour le traitement automatique, Sports2D peut sélectionner automatiquement les personnes :</p>
                             <div class="params-table">
                                 <table>
                                     <tr>
@@ -773,12 +759,24 @@ sports2d</code>
                     <div class="lang-en">
                         <p class="lead">Get real-world measurements instead of pixel coordinates.</p>
                         
+                        <div class="warning-box">
+                            <h4>⚠️ Important Note</h4>
+                            <p>The Z coordinate (depth) is estimated and should not be overly trusted for accurate depth measurements.</p>
+                        </div>
+
                         <div class="instruction-step">
                             <h3>Method 1: Provide Reference Height (Simple)</h3>
-                            <p>The easiest way - just tell Sports2D the height of the first person. Sports2D will compare their height in pixels to their real height to create a conversion factor:</p>
+                            <p>Just tell Sports2D the height of the first person:</p>
                             <div class="code-block">
                                 <code>sports2d --first_person_height 1.65 --visible_side auto</code>
                             </div>
+                            <p>How it works:</p>
+                            <ul>
+                                <li>Height in pixels is compared with real height to get pixel-to-meter conversion</li>
+                                <li>Floor angle and xy origin automatically estimated from gait</li>
+                                <li>Depth (Z) coordinates estimated based on visible side</li>
+                                <li>Calibration file automatically saved for reuse</li>
+                            </ul>
                         </div>
 
                         <div class="params-table">
@@ -790,7 +788,7 @@ sports2d</code>
                                 </tr>
                                 <tr>
                                     <td><code>auto</code></td>
-                                    <td>Automatically determine (works for sagittal plane)</td>
+                                    <td>Automatically determine - works for sagittal plane motions (left or right based on motion direction)</td>
                                 </tr>
                                 <tr>
                                     <td><code>left</code></td>
@@ -810,53 +808,52 @@ sports2d</code>
                                 </tr>
                                 <tr>
                                     <td><code>none</code></td>
-                                    <td>Keep 2D coordinates (person turns around)</td>
+                                    <td>Keep 2D coordinates (when person turns around)</td>
                                 </tr>
                             </table>
                         </div>
 
                         <div class="instruction-step">
                             <h3>Advanced: Manual Floor & Origin</h3>
-                            <p>Override automatic floor angle and origin detection (normally detected from gait automatically):</p>
+                            <p>Override automatic detection:</p>
                             <div class="code-block">
                                 <code>sports2d --first_person_height 1.65 --visible_side left \
   --floor_angle 0 --xy_origin 0 940</code>
                             </div>
+                            <p class="small-note">Y axis points down. Origin is typically placed under the person's feet.</p>
                         </div>
 
                         <div class="instruction-step">
-                            <h3>Method 2: Use Calibration File (Advanced)</h3>
-                            <p>Use a pre-generated calibration file from a previous run or from other systems (Pose2Sim, Qualisys, Vicon, OpenCap, FreeMoCap):</p>
+                            <h3>Method 2: Use Calibration File</h3>
+                            <p>Use a calibration file from previous runs or from other systems (Pose2Sim, Qualisys, Vicon, OpenCap, FreeMoCap):</p>
                             <div class="code-block">
-                                <code>sports2d --calib_file Calib_demo.toml --visible_side auto</code>
+                                <code>sports2d --calib_file Calib_demo.toml --visible_side auto front none</code>
                             </div>
-                        </div>
-
-                        <div class="info-box">
-                            <h4>🔧 How It Works</h4>
-                            <ul>
-                                <li>Person's height in pixels compared to real height creates conversion factor</li>
-                                <li>Floor angle and origin detected automatically from gait pattern</li>
-                                <li>Depth (Z) coordinates estimated based on visible side</li>
-                                <li>Calibration file automatically saved for reuse</li>
-                            </ul>
-                        </div>
-
-                        <div class="warning-box">
-                            <h4>⚠️ Note</h4>
-                            <p>Z coordinate (depth) is estimated, not measured - don't rely on it for accurate depth measurements.</p>
+                            <p class="small-note">By convention, camera-to-subject distance is set to 10 meters in generated calibration files</p>
                         </div>
                     </div>
 
                     <div class="lang-fr" style="display:none;">
                         <p class="lead">Obtenez des mesures réelles au lieu de coordonnées en pixels.</p>
                         
+                        <div class="warning-box">
+                            <h4>⚠️ Note Importante</h4>
+                            <p>La coordonnée Z (profondeur) est estimée et ne doit pas être trop fiable pour des mesures de profondeur précises.</p>
+                        </div>
+
                         <div class="instruction-step">
                             <h3>Méthode 1 : Fournir la Hauteur de Référence (Simple)</h3>
-                            <p>La façon la plus simple - dites simplement à Sports2D la taille de la première personne. Sports2D comparera leur taille en pixels à leur taille réelle pour créer un facteur de conversion :</p>
+                            <p>Dites simplement à Sports2D la taille de la première personne :</p>
                             <div class="code-block">
                                 <code>sports2d --first_person_height 1.65 --visible_side auto</code>
                             </div>
+                            <p>Comment ça marche :</p>
+                            <ul>
+                                <li>La hauteur en pixels est comparée à la hauteur réelle pour obtenir la conversion pixel-mètre</li>
+                                <li>L'angle du sol et l'origine xy automatiquement estimés depuis la marche</li>
+                                <li>Coordonnées de profondeur (Z) estimées selon le côté visible</li>
+                                <li>Fichier de calibration automatiquement sauvegardé pour réutilisation</li>
+                            </ul>
                         </div>
 
                         <div class="params-table">
@@ -868,7 +865,7 @@ sports2d</code>
                                 </tr>
                                 <tr>
                                     <td><code>auto</code></td>
-                                    <td>Déterminer automatiquement (fonctionne pour le plan sagittal)</td>
+                                    <td>Déterminer automatiquement - fonctionne pour les mouvements dans le plan sagittal (gauche ou droite selon la direction du mouvement)</td>
                                 </tr>
                                 <tr>
                                     <td><code>left</code></td>
@@ -888,41 +885,28 @@ sports2d</code>
                                 </tr>
                                 <tr>
                                     <td><code>none</code></td>
-                                    <td>Garder les coordonnées 2D (personne se retourne)</td>
+                                    <td>Garder les coordonnées 2D (quand la personne se retourne)</td>
                                 </tr>
                             </table>
                         </div>
 
                         <div class="instruction-step">
                             <h3>Avancé : Sol et Origine Manuels</h3>
-                            <p>Remplacer la détection automatique de l'angle du sol et de l'origine (normalement détecté automatiquement à partir de la marche) :</p>
+                            <p>Remplacer la détection automatique :</p>
                             <div class="code-block">
                                 <code>sports2d --first_person_height 1.65 --visible_side left \
   --floor_angle 0 --xy_origin 0 940</code>
                             </div>
+                            <p class="small-note">L'axe Y pointe vers le bas. L'origine est typiquement placée sous les pieds de la personne.</p>
                         </div>
 
                         <div class="instruction-step">
-                            <h3>Méthode 2 : Utiliser un Fichier de Calibration (Avancé)</h3>
-                            <p>Utiliser un fichier de calibration pré-généré d'une exécution précédente ou d'autres systèmes (Pose2Sim, Qualisys, Vicon, OpenCap, FreeMoCap) :</p>
+                            <h3>Méthode 2 : Utiliser un Fichier de Calibration</h3>
+                            <p>Utiliser un fichier de calibration d'exécutions précédentes ou d'autres systèmes (Pose2Sim, Qualisys, Vicon, OpenCap, FreeMoCap) :</p>
                             <div class="code-block">
-                                <code>sports2d --calib_file Calib_demo.toml --visible_side auto</code>
+                                <code>sports2d --calib_file Calib_demo.toml --visible_side auto front none</code>
                             </div>
-                        </div>
-
-                        <div class="info-box">
-                            <h4>🔧 Comment Ça Marche</h4>
-                            <ul>
-                                <li>La taille de la personne en pixels comparée à la taille réelle crée un facteur de conversion</li>
-                                <li>Angle du sol et origine détectés automatiquement à partir du modèle de marche</li>
-                                <li>Coordonnées de profondeur (Z) estimées selon le côté visible</li>
-                                <li>Fichier de calibration automatiquement sauvegardé pour réutilisation</li>
-                            </ul>
-                        </div>
-
-                        <div class="warning-box">
-                            <h4>⚠️ Note</h4>
-                            <p>La coordonnée Z (profondeur) est estimée, pas mesurée - ne comptez pas dessus pour des mesures de profondeur précises.</p>
+                            <p class="small-note">Par convention, la distance caméra-sujet est fixée à 10 mètres dans les fichiers de calibration générés</p>
                         </div>
                     </div>
                 </div>
@@ -937,30 +921,44 @@ sports2d</code>
                 </div>
                 <div class="step-content">
                     <div class="lang-en">
-                        <p class="lead">OpenSim provides biomechanically accurate skeletal analysis with joint constraints and consistent bone lengths.</p>
+                        <p class="lead">OpenSim inverse kinematics provides biomechanically accurate results with joint constraints and consistent bone lengths.</p>
                         
                         <div class="warning-box">
                             <h4>⚠️ Requirements</h4>
                             <ul>
-                                <li>Full installation with OpenSim (Step 1)</li>
-                                <li>Person moving in a single plane for entire time range</li>
+                                <li>Full installation with OpenSim required</li>
+                                <li>Person must be moving in a single plane for the entire selected time range</li>
                             </ul>
                         </div>
 
                         <div class="instruction-step">
                             <h3>Basic Inverse Kinematics</h3>
                             <div class="code-block">
-                                <code>sports2d --do_ik true --first_person_height 1.65 --visible_side auto</code>
+                                <code>sports2d --time_range 1.2 2.7 \
+  --do_ik true --first_person_height 1.65 --visible_side auto</code>
                             </div>
                         </div>
 
                         <div class="instruction-step">
                             <h3>With LSTM Marker Augmentation (Recommended)</h3>
-                            <p>Improves motion quality by filling gaps and smoothing trajectories using machine learning:</p>
+                            <p>Improves motion quality by filling gaps and smoothing trajectories:</p>
                             <div class="code-block">
-                                <code>sports2d --do_ik true --use_augmentation true \
+                                <code>sports2d --time_range 1.2 2.7 \
+  --do_ik true --use_augmentation true \
   --first_person_height 1.65 --visible_side left</code>
                             </div>
+                        </div>
+
+                        <div class="instruction-step">
+                            <h3>Complete Example with All Options</h3>
+                            <div class="code-block">
+                                <code>sports2d --time_range 1.2 2.7 \
+  --do_ik true --use_augmentation true \
+  --first_person_height 1.65 --visible_side left front \
+  --participant_mass 55.0 67.0 \
+  --calib_file Calib_demo.toml</code>
+                            </div>
+                            <p class="small-note">Mass has no influence on kinematics (motion), only on kinetics (forces) if you pursue further analysis</p>
                         </div>
 
                         <div class="instruction-step">
@@ -984,7 +982,7 @@ sports2d</code>
                                     </tr>
                                     <tr>
                                         <td><code>--participant_mass</code></td>
-                                        <td>Mass in kg (affects kinetics, not kinematics)</td>
+                                        <td>Mass in kg per person</td>
                                         <td>70</td>
                                     </tr>
                                     <tr>
@@ -996,66 +994,74 @@ sports2d</code>
                             </div>
                         </div>
 
-                        <div class="instruction-step">
-                            <h3>Complete Example</h3>
-                            <div class="code-block">
-                                <code>sports2d --time_range 1.2 2.7 \
-  --do_ik true --use_augmentation true \
-  --first_person_height 1.65 --visible_side left \
-  --participant_mass 67 \
-  --calib_file Calib_demo.toml</code>
-                            </div>
-                        </div>
-
                         <div class="info-box">
                             <h4>📊 Model Scaling Process</h4>
-                            <p>OpenSim scales the skeletal model based on segment lengths, automatically removing outliers:</p>
+                            <p>OpenSim scales the model based on segment lengths, automatically removing outliers:</p>
                             <ul>
                                 <li>Removes 10% fastest frames (potential outliers)</li>
-                                <li>Removes frames where speed ≈ 0 (person out of frame)</li>
-                                <li>Removes frames with hip/knee flexion > 45° (imprecise crouching)</li>
+                                <li>Removes frames where speed ≈ 0 (person probably out of frame)</li>
+                                <li>Removes frames with hip/knee flexion > 45° (imprecise when crouching)</li>
                                 <li>Removes 20% most extreme segment values</li>
                                 <li>Calculates mean of remaining measurements</li>
                             </ul>
-                            <p class="small-note">All parameters adjustable in Config.toml file</p>
+                            <p class="small-note">All parameters can be edited in Config.toml file</p>
                         </div>
 
                         <div class="info-box">
                             <h4>🎯 Benefits</h4>
                             <ul>
-                                <li>Enforces joint constraints and angle limits for realistic motion</li>
+                                <li>Sets joint constraints and angle limits for realistic motion</li>
                                 <li>Maintains consistent bone lengths throughout movement</li>
                                 <li>Can enforce left/right symmetry</li>
-                                <li>Foundation for advanced analysis (joint torques, muscle forces, ground reaction forces with MoCo)</li>
+                                <li>Enables further analysis: joint torques, muscle forces, ground reaction forces (with MoCo)</li>
                             </ul>
+                        </div>
+
+                        <div class="warning-box">
+                            <h4>⚠️ Important</h4>
+                            <p>This will not work on sections where the person is not moving in a single plane. You can split your video into several time ranges if needed.</p>
                         </div>
                     </div>
 
                     <div class="lang-fr" style="display:none;">
-                        <p class="lead">OpenSim fournit une analyse squelettique biomécaniquement précise avec des contraintes articulaires et des longueurs d'os cohérentes.</p>
+                        <p class="lead">La cinématique inverse OpenSim fournit des résultats biomécaniquement précis avec des contraintes articulaires et des longueurs d'os cohérentes.</p>
                         
                         <div class="warning-box">
                             <h4>⚠️ Exigences</h4>
                             <ul>
-                                <li>Installation complète avec OpenSim (Étape 1)</li>
-                                <li>Personne se déplaçant dans un seul plan pendant toute la durée</li>
+                                <li>Installation complète avec OpenSim requise</li>
+                                <li>La personne doit se déplacer dans un seul plan pendant toute la plage de temps sélectionnée</li>
                             </ul>
                         </div>
 
                         <div class="instruction-step">
                             <h3>Cinématique Inverse de Base</h3>
                             <div class="code-block">
-                                <code>sports2d --do_ik true --first_person_height 1.65 --visible_side auto</code>
+                                <code>sports2d --time_range 1.2 2.7 \
+  --do_ik true --first_person_height 1.65 --visible_side auto</code>
                             </div>
                         </div>
 
                         <div class="instruction-step">
                             <h3>Avec Augmentation de Marqueurs LSTM (Recommandé)</h3>
-                            <p>Améliore la qualité du mouvement en comblant les lacunes et en lissant les trajectoires à l'aide de l'apprentissage automatique :</p>
+                            <p>Améliore la qualité du mouvement en comblant les lacunes et en lissant les trajectoires :</p>
                             <div class="code-block">
-                                <code>sports2d --do_ik true --use_augmentation true \
+                                <code>sports2d --time_range 1.2 2.7 \
+  --do_ik true --use_augmentation true \
   --first_person_height 1.65 --visible_side left</code>
                             </div>
+                        </div>
+
+                        <div class="instruction-step">
+                            <h3>Exemple Complet avec Toutes les Options</h3>
+                            <div class="code-block">
+                                <code>sports2d --time_range 1.2 2.7 \
+  --do_ik true --use_augmentation true \
+  --first_person_height 1.65 --visible_side left front \
+  --participant_mass 55.0 67.0 \
+  --calib_file Calib_demo.toml</code>
+                            </div>
+                            <p class="small-note">La masse n'a aucune influence sur la cinématique (mouvement), seulement sur la cinétique (forces) si vous poursuivez une analyse plus poussée</p>
                         </div>
 
                         <div class="instruction-step">
@@ -1079,7 +1085,7 @@ sports2d</code>
                                     </tr>
                                     <tr>
                                         <td><code>--participant_mass</code></td>
-                                        <td>Masse en kg (affecte la cinétique, pas la cinématique)</td>
+                                        <td>Masse en kg par personne</td>
                                         <td>70</td>
                                     </tr>
                                     <tr>
@@ -1091,38 +1097,32 @@ sports2d</code>
                             </div>
                         </div>
 
-                        <div class="instruction-step">
-                            <h3>Exemple Complet</h3>
-                            <div class="code-block">
-                                <code>sports2d --time_range 1.2 2.7 \
-  --do_ik true --use_augmentation true \
-  --first_person_height 1.65 --visible_side left \
-  --participant_mass 67 \
-  --calib_file Calib_demo.toml</code>
-                            </div>
-                        </div>
-
                         <div class="info-box">
                             <h4>📊 Processus de Mise à l'Échelle</h4>
-                            <p>OpenSim met à l'échelle le modèle squelettique basé sur les longueurs de segments, supprimant automatiquement les valeurs aberrantes :</p>
+                            <p>OpenSim met à l'échelle le modèle basé sur les longueurs de segments, supprimant automatiquement les valeurs aberrantes :</p>
                             <ul>
                                 <li>Supprime 10% des images les plus rapides (valeurs aberrantes potentielles)</li>
-                                <li>Supprime les images où la vitesse ≈ 0 (personne hors cadre)</li>
-                                <li>Supprime les images avec flexion hanche/genou > 45° (accroupissement imprécis)</li>
+                                <li>Supprime les images où la vitesse ≈ 0 (personne probablement hors cadre)</li>
+                                <li>Supprime les images avec flexion hanche/genou > 45° (imprécis lors de l'accroupissement)</li>
                                 <li>Supprime 20% des valeurs de segments les plus extrêmes</li>
                                 <li>Calcule la moyenne des mesures restantes</li>
                             </ul>
-                            <p class="small-note">Tous les paramètres ajustables dans le fichier Config.toml</p>
+                            <p class="small-note">Tous les paramètres peuvent être édités dans le fichier Config.toml</p>
                         </div>
 
                         <div class="info-box">
                             <h4>🎯 Avantages</h4>
                             <ul>
-                                <li>Applique les contraintes articulaires et les limites d'angle pour un mouvement réaliste</li>
+                                <li>Définit les contraintes articulaires et les limites d'angle pour un mouvement réaliste</li>
                                 <li>Maintient des longueurs d'os cohérentes tout au long du mouvement</li>
                                 <li>Peut appliquer la symétrie gauche/droite</li>
-                                <li>Base pour l'analyse avancée (couples articulaires, forces musculaires, forces de réaction au sol avec MoCo)</li>
+                                <li>Permet une analyse plus poussée : couples articulaires, forces musculaires, forces de réaction au sol (avec MoCo)</li>
                             </ul>
+                        </div>
+
+                        <div class="warning-box">
+                            <h4>⚠️ Important</h4>
+                            <p>Cela ne fonctionnera pas sur les sections où la personne ne se déplace pas dans un seul plan. Vous pouvez diviser votre vidéo en plusieurs plages de temps si nécessaire.</p>
                         </div>
                     </div>
                 </div>
@@ -1162,23 +1162,18 @@ Sports2D.process(config_dict)</code>
 
                         <div class="instruction-step">
                             <h3>Python Integration - Partial Config</h3>
-                            <p>Override only specific parameters (other parameters use defaults):</p>
+                            <p>Override only specific parameters (others use defaults):</p>
                             <div class="code-block">
                                 <code>from Sports2D import Sports2D
 
 config_dict = {
     'base': {
-        'video_input': 'my_video.mp4',
         'nb_persons_to_detect': 1,
         'person_ordering_method': 'greatest_displacement'
     },
     'pose': {
-        'mode': 'lightweight',
+        'mode': 'lightweight', 
         'det_frequency': 50
-    },
-    'opensim': {
-        'do_ik': True,
-        'use_augmentation': True
     }
 }
 Sports2D.process(config_dict)</code>
@@ -1237,17 +1232,12 @@ Sports2D.process(config_dict)</code>
 
 config_dict = {
     'base': {
-        'video_input': 'ma_video.mp4',
         'nb_persons_to_detect': 1,
         'person_ordering_method': 'greatest_displacement'
     },
     'pose': {
-        'mode': 'lightweight',
+        'mode': 'lightweight', 
         'det_frequency': 50
-    },
-    'opensim': {
-        'do_ik': True,
-        'use_augmentation': True
     }
 }
 Sports2D.process(config_dict)</code>
@@ -1285,7 +1275,7 @@ Sports2D.process(config_dict)</code>
                 </div>
                 <div class="step-content">
                     <div class="lang-en">
-                        <p class="lead">Complete reference of all available parameters. Most parameters have sensible defaults.</p>
+                        <p class="lead">Complete reference of available parameters. Most have sensible defaults.</p>
                         
                         <div class="params-section">
                             <h3>📹 Video & General</h3>
@@ -1318,7 +1308,7 @@ Sports2D.process(config_dict)</code>
                                     </tr>
                                     <tr>
                                         <td><code>slowmo_factor</code></td>
-                                        <td>Slow-motion factor</td>
+                                        <td>Slow-motion factor (recording fps / export fps)</td>
                                         <td>1</td>
                                     </tr>
                                 </table>
@@ -1364,12 +1354,12 @@ Sports2D.process(config_dict)</code>
                                     </tr>
                                     <tr>
                                         <td><code>mode</code></td>
-                                        <td>lightweight, balanced, performance</td>
+                                        <td>lightweight, balanced, performance (or custom dict)</td>
                                         <td>balanced</td>
                                     </tr>
                                     <tr>
                                         <td><code>det_frequency</code></td>
-                                        <td>Run detection every N frames</td>
+                                        <td>Run detection every N frames (tracking fills gaps)</td>
                                         <td>1</td>
                                     </tr>
                                     <tr>
@@ -1593,17 +1583,17 @@ Sports2D.process(config_dict)</code>
 
                         <div class="info-box">
                             <h4>📖 Full Documentation</h4>
-                            <p>For complete parameter details including short flags: <code>sports2d --help</code></p>
+                            <p>For complete parameter details: <code>sports2d --help</code></p>
                             <p>Example config: <a href="https://github.com/davidpagnon/Sports2D/blob/main/Sports2D/Demo/Config_demo.toml" target="_blank">Config_Demo.toml</a></p>
                         </div>
                     </div>
 
                     <div class="lang-fr" style="display:none;">
-                        <p class="lead">Référence complète de tous les paramètres disponibles. La plupart ont des valeurs par défaut sensées.</p>
+                        <p class="lead">Référence complète des paramètres disponibles. La plupart ont des valeurs par défaut sensées.</p>
                         
                         <div class="info-box">
                             <h4>📖 Documentation Complète</h4>
-                            <p>Pour les détails complets incluant les drapeaux courts : <code>sports2d --help</code></p>
+                            <p>Pour les détails complets : <code>sports2d --help</code></p>
                             <p>Exemple de config : <a href="https://github.com/davidpagnon/Sports2D/blob/main/Sports2D/Demo/Config_demo.toml" target="_blank">Config_Demo.toml</a></p>
                             <p>Consultez la version anglaise pour la liste complète des paramètres organisés par catégorie.</p>
                         </div>
@@ -1624,7 +1614,7 @@ Sports2D.process(config_dict)</code>
                         
                         <div class="instruction-step">
                             <h3>1. Disable Unnecessary Outputs</h3>
-                            <p>Skip video/image saving and real-time display when you only need the data files:</p>
+                            <p>Skip video/image saving and real-time display when you only need the data:</p>
                             <div class="code-block">
                                 <code>sports2d --save_vid false --save_img false --show_realtime_results false</code>
                             </div>
@@ -1632,7 +1622,7 @@ Sports2D.process(config_dict)</code>
 
                         <div class="instruction-step">
                             <h3>2. Use Lightweight Mode</h3>
-                            <p>Lighter pose model trades some accuracy for significant speed gains:</p>
+                            <p>Lighter pose model for significant speed gains:</p>
                             <div class="code-block">
                                 <code>sports2d --mode lightweight</code>
                             </div>
@@ -1640,7 +1630,7 @@ Sports2D.process(config_dict)</code>
 
                         <div class="instruction-step">
                             <h3>3. Reduce Detection Frequency</h3>
-                            <p>Person detection is the slowest operation. Run it every N frames instead of every frame (tracking fills the gaps):</p>
+                            <p>Person detection is slow. Run it every N frames instead of every frame (tracking fills gaps):</p>
                             <div class="code-block">
                                 <code>sports2d --det_frequency 50</code>
                             </div>
@@ -1649,21 +1639,30 @@ Sports2D.process(config_dict)</code>
 
                         <div class="instruction-step">
                             <h3>4. Reuse Pose Estimation</h3>
-                            <p>Load existing pose data to test different meter conversion or angle parameters without re-running pose estimation:</p>
+                            <p>Load existing pose data to test different conversion or angle parameters:</p>
                             <div class="code-block">
                                 <code>sports2d --load_trc_px existing_file_px.trc</code>
                             </div>
                         </div>
 
                         <div class="instruction-step">
-                            <h3>5. GPU Acceleration (NVIDIA)</h3>
-                            <p>Enable CUDA for dramatic speedups on compatible GPUs:</p>
+                            <h3>5. Use Sports2D Tracker</h3>
+                            <p>Default Sports2D tracker is faster than DeepSort:</p>
+                            <div class="code-block">
+                                <code>sports2d --tracking_mode sports2d</code>
+                            </div>
+                        </div>
+
+                        <div class="instruction-step">
+                            <h3>6. GPU Acceleration (NVIDIA)</h3>
+                            <p>Enable CUDA for dramatic speedups (requires ~6GB additional storage):</p>
                             
                             <div class="substep">
                                 <h4>Check GPU:</h4>
                                 <div class="code-block">
                                     <code>nvidia-smi</code>
                                 </div>
+                                <p class="small-note">Note the CUDA version - this is the latest your driver supports</p>
                             </div>
 
                             <div class="substep">
@@ -1671,7 +1670,7 @@ Sports2D.process(config_dict)</code>
                                 <div class="code-block">
                                     <code>pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124</code>
                                 </div>
-                                <p class="small-note">Adjust cu124 based on your CUDA version from nvidia-smi</p>
+                                <p class="small-note">Adjust cu124 based on your CUDA version. Check <a href="https://pytorch.org/" target="_blank">pytorch.org</a> for compatible versions</p>
                             </div>
 
                             <div class="substep">
@@ -1697,16 +1696,16 @@ python -c "import onnxruntime as ort; print(ort.get_available_providers())"</cod
                             <p>Combine all optimizations:</p>
                             <div class="code-block">
                                 <code>sports2d --mode lightweight --det_frequency 50 \
-  --save_vid false --save_img false --show_realtime_results false</code>
+  --save_vid false --save_img false --show_realtime_results false \
+  --tracking_mode sports2d</code>
                             </div>
                         </div>
 
                         <div class="info-box">
-                            <h4>💡 Performance Tips</h4>
+                            <h4>💡 Additional Tips</h4>
                             <ul>
                                 <li>Use <code>--time_range</code> to process only relevant segments</li>
                                 <li>Lower <code>--input_size</code> for faster processing (e.g., 960 540)</li>
-                                <li>Sports2D tracker is faster than DeepSort for simple scenes</li>
                                 <li>GPU acceleration provides 3-5x speedup on NVIDIA GPUs</li>
                             </ul>
                         </div>
@@ -1717,7 +1716,7 @@ python -c "import onnxruntime as ort; print(ort.get_available_providers())"</cod
                         
                         <div class="instruction-step">
                             <h3>1. Désactiver les Sorties Inutiles</h3>
-                            <p>Ignorer la sauvegarde vidéo/image et l'affichage temps réel quand vous n'avez besoin que des fichiers de données :</p>
+                            <p>Ignorer la sauvegarde vidéo/image et l'affichage temps réel quand vous n'avez besoin que des données :</p>
                             <div class="code-block">
                                 <code>sports2d --save_vid false --save_img false --show_realtime_results false</code>
                             </div>
@@ -1725,7 +1724,7 @@ python -c "import onnxruntime as ort; print(ort.get_available_providers())"</cod
 
                         <div class="instruction-step">
                             <h3>2. Utiliser le Mode Léger</h3>
-                            <p>Un modèle de pose plus léger échange un peu de précision pour des gains de vitesse significatifs :</p>
+                            <p>Modèle de pose plus léger pour des gains de vitesse significatifs :</p>
                             <div class="code-block">
                                 <code>sports2d --mode lightweight</code>
                             </div>
@@ -1733,7 +1732,7 @@ python -c "import onnxruntime as ort; print(ort.get_available_providers())"</cod
 
                         <div class="instruction-step">
                             <h3>3. Réduire la Fréquence de Détection</h3>
-                            <p>La détection de personnes est l'opération la plus lente. Exécutez-la toutes les N images au lieu de chaque image (le suivi comble les lacunes) :</p>
+                            <p>La détection de personnes est lente. Exécutez-la toutes les N images au lieu de chaque image (le suivi comble les lacunes) :</p>
                             <div class="code-block">
                                 <code>sports2d --det_frequency 50</code>
                             </div>
@@ -1742,21 +1741,30 @@ python -c "import onnxruntime as ort; print(ort.get_available_providers())"</cod
 
                         <div class="instruction-step">
                             <h3>4. Réutiliser l'Estimation de Pose</h3>
-                            <p>Charger les données de pose existantes pour tester différents paramètres de conversion en mètres ou d'angles sans réexécuter l'estimation de pose :</p>
+                            <p>Charger les données de pose existantes pour tester différents paramètres de conversion ou d'angles :</p>
                             <div class="code-block">
                                 <code>sports2d --load_trc_px fichier_existant_px.trc</code>
                             </div>
                         </div>
 
                         <div class="instruction-step">
-                            <h3>5. Accélération GPU (NVIDIA)</h3>
-                            <p>Activer CUDA pour des accélérations spectaculaires sur les GPU compatibles :</p>
+                            <h3>5. Utiliser le Tracker Sports2D</h3>
+                            <p>Le tracker Sports2D par défaut est plus rapide que DeepSort :</p>
+                            <div class="code-block">
+                                <code>sports2d --tracking_mode sports2d</code>
+                            </div>
+                        </div>
+
+                        <div class="instruction-step">
+                            <h3>6. Accélération GPU (NVIDIA)</h3>
+                            <p>Activer CUDA pour des accélérations spectaculaires (nécessite ~6GB de stockage supplémentaire) :</p>
                             
                             <div class="substep">
                                 <h4>Vérifier le GPU :</h4>
                                 <div class="code-block">
                                     <code>nvidia-smi</code>
                                 </div>
+                                <p class="small-note">Notez la version CUDA - c'est la dernière que votre pilote supporte</p>
                             </div>
 
                             <div class="substep">
@@ -1764,7 +1772,7 @@ python -c "import onnxruntime as ort; print(ort.get_available_providers())"</cod
                                 <div class="code-block">
                                     <code>pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124</code>
                                 </div>
-                                <p class="small-note">Ajustez cu124 en fonction de votre version CUDA depuis nvidia-smi</p>
+                                <p class="small-note">Ajustez cu124 en fonction de votre version CUDA. Vérifiez <a href="https://pytorch.org/" target="_blank">pytorch.org</a> pour les versions compatibles</p>
                             </div>
 
                             <div class="substep">
@@ -1790,16 +1798,16 @@ python -c "import onnxruntime as ort; print(ort.get_available_providers())"</cod
                             <p>Combiner toutes les optimisations :</p>
                             <div class="code-block">
                                 <code>sports2d --mode lightweight --det_frequency 50 \
-  --save_vid false --save_img false --show_realtime_results false</code>
+  --save_vid false --save_img false --show_realtime_results false \
+  --tracking_mode sports2d</code>
                             </div>
                         </div>
 
                         <div class="info-box">
-                            <h4>💡 Conseils de Performance</h4>
+                            <h4>💡 Conseils Supplémentaires</h4>
                             <ul>
                                 <li>Utilisez <code>--time_range</code> pour ne traiter que les segments pertinents</li>
                                 <li>Réduisez <code>--input_size</code> pour un traitement plus rapide (ex : 960 540)</li>
-                                <li>Le tracker Sports2D est plus rapide que DeepSort pour les scènes simples</li>
                                 <li>L'accélération GPU fournit une accélération 3-5x sur les GPU NVIDIA</li>
                             </ul>
                         </div>
@@ -1824,42 +1832,42 @@ python -c "import onnxruntime as ort; print(ort.get_available_providers())"</cod
                             <div class="angle-item">
                                 <h4>Ankle Dorsiflexion</h4>
                                 <p><strong>Measured between:</strong> Heel → Big toe, and Ankle → Knee</p>
-                                <p><strong>Reference:</strong> -90° when foot aligned with shank</p>
+                                <p><strong>Reference:</strong> -90° when foot is aligned with the shank</p>
                                 <p class="small-note">Positive = dorsiflexion (toes up), Negative = plantarflexion (toes down)</p>
                             </div>
 
                             <div class="angle-item">
                                 <h4>Knee Flexion</h4>
                                 <p><strong>Measured between:</strong> Hip → Knee → Ankle</p>
-                                <p><strong>Reference:</strong> 0° when shank aligned with thigh</p>
+                                <p><strong>Reference:</strong> 0° when shank is aligned with thigh</p>
                                 <p class="small-note">Positive = knee bent</p>
                             </div>
 
                             <div class="angle-item">
                                 <h4>Hip Flexion</h4>
                                 <p><strong>Measured between:</strong> Knee → Hip → Shoulder</p>
-                                <p><strong>Reference:</strong> 0° when trunk aligned with thigh</p>
+                                <p><strong>Reference:</strong> 0° when trunk is aligned with thigh</p>
                                 <p class="small-note">Positive = thigh moving forward</p>
                             </div>
 
                             <div class="angle-item">
                                 <h4>Shoulder Flexion</h4>
                                 <p><strong>Measured between:</strong> Hip → Shoulder → Elbow</p>
-                                <p><strong>Reference:</strong> 180° when arm aligned with trunk</p>
+                                <p><strong>Reference:</strong> 180° when arm is aligned with trunk</p>
                                 <p class="small-note">Less than 180° = arm moving forward</p>
                             </div>
 
                             <div class="angle-item">
                                 <h4>Elbow Flexion</h4>
                                 <p><strong>Measured between:</strong> Wrist → Elbow → Shoulder</p>
-                                <p><strong>Reference:</strong> 0° when forearm aligned with arm</p>
+                                <p><strong>Reference:</strong> 0° when forearm is aligned with arm</p>
                                 <p class="small-note">Positive = elbow bent</p>
                             </div>
                         </div>
 
                         <div class="params-section">
                             <h3>📏 Segment Angles</h3>
-                            <p>Measured <strong>counterclockwise</strong> from horizontal (0° = right, 90° = up, 180° = left, 270° = down)</p>
+                            <p>Measured <strong>anticlockwise</strong> from horizontal (0° = right, 90° = up, 180° = left, 270° = down)</p>
                             
                             <div class="params-table">
                                 <table>
@@ -1922,14 +1930,14 @@ python -c "import onnxruntime as ort; print(ort.get_available_providers())"</cod
 
                         <div class="warning-box">
                             <h4>⚠️ Left/Right Flipping</h4>
-                            <p>By default (<code>--flip_left_right true</code>), angles flip when person switches direction. Determined by toe position relative to heel.</p>
-                            <p class="small-note">May not work correctly during sprinting. Set to <code>false</code> for continuous timeseries when participant switches stance.</p>
+                            <p>By default (<code>--flip_left_right true</code>), angles flip when person switches direction. Person is considered to look right if toe keypoint is to the right of heel.</p>
+                            <p class="small-note">May not work correctly during sprinting. Set to <code>false</code> if you want timeseries to be continuous even when participant switches stance.</p>
                         </div>
 
                         <div class="info-box">
                             <h4>📐 Segment Angle Correction</h4>
                             <p>By default (<code>--correct_segment_angles_with_floor_angle true</code>), segment angles are corrected for camera tilt using detected floor angle.</p>
-                            <p class="small-note">Set to <code>false</code> if the floor is actually tilted, not the camera.</p>
+                            <p class="small-note">Set to <code>false</code> if it is actually the floor which is tilted, not the camera.</p>
                         </div>
                     </div>
 
@@ -2040,8 +2048,8 @@ python -c "import onnxruntime as ort; print(ort.get_available_providers())"</cod
 
                         <div class="warning-box">
                             <h4>⚠️ Basculement Gauche/Droite</h4>
-                            <p>Par défaut (<code>--flip_left_right true</code>), les angles basculent quand la personne change de direction. Déterminé par la position de l'orteil par rapport au talon.</p>
-                            <p class="small-note">Peut ne pas fonctionner correctement lors du sprint. Définir sur <code>false</code> pour des séries chronologiques continues quand le participant change de position.</p>
+                            <p>Par défaut (<code>--flip_left_right true</code>), les angles basculent quand la personne change de direction. La personne est considérée regarder à droite si le point clé de l'orteil est à droite du talon.</p>
+                            <p class="small-note">Peut ne pas fonctionner correctement lors du sprint. Définir sur <code>false</code> si vous voulez que les séries chronologiques soient continues même quand le participant change de position.</p>
                         </div>
 
                         <div class="info-box">
@@ -2072,11 +2080,11 @@ python -c "import onnxruntime as ort; print(ort.get_available_providers())"</cod
             <div class="footer-content">
                 <div class="lang-en">
                     <p>Sports2D Documentation • <a href="https://github.com/davidpagnon/Sports2D" target="_blank">GitHub</a> • <a href="https://joss.theoj.org/papers/10.21105/joss.06849" target="_blank">Cite</a></p>
-                    <p>Created by AYL with ❤️ for the Sports2D community</p>
+                    <p>Website created by AYL with ❤️ for the Sports2D community</p>
                 </div>
                 <div class="lang-fr" style="display:none;">
                     <p>Documentation Sports2D • <a href="https://github.com/davidpagnon/Sports2D" target="_blank">GitHub</a> • <a href="https://joss.theoj.org/papers/10.21105/joss.06849" target="_blank">Citer</a></p>
-                    <p>Créé par AYL avec ❤️ pour la communauté Sports2D</p>
+                    <p>Site créé par AYL avec ❤️ pour la communauté Sports2D</p>
                 </div>
             </div>
         </footer>
